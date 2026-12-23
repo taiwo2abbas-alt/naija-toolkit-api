@@ -1,0 +1,449 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Naija Toolkit API",
+  "description": "Nigerian developer utilities: NUBAN account number validation and bank detection, mobile number network lookup and formatting, all 36 states + FCT with 774 LGAs, and naira amount to words.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "tags": [
+     "meta"
+    ],
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/banks": {
+   "get": {
+    "tags": [
+     "banks"
+    ],
+    "summary": "List Nigerian commercial banks and codes",
+    "operationId": "list_banks_v1_banks_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/nuban/validate": {
+   "get": {
+    "tags": [
+     "banks"
+    ],
+    "summary": "Validate an account number for a bank",
+    "operationId": "nuban_validate_v1_nuban_validate_get",
+    "parameters": [
+     {
+      "name": "account_number",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "10-digit NUBAN",
+       "examples": [
+        "0000014579"
+       ],
+       "title": "Account Number"
+      },
+      "description": "10-digit NUBAN"
+     },
+     {
+      "name": "bank_code",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "CBN 3-digit, OFI 5-digit or 6-digit code",
+       "examples": [
+        "011"
+       ],
+       "title": "Bank Code"
+      },
+      "description": "CBN 3-digit, OFI 5-digit or 6-digit code"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/nuban/banks": {
+   "get": {
+    "tags": [
+     "banks"
+    ],
+    "summary": "Which banks could this account number belong to?",
+    "operationId": "nuban_banks_v1_nuban_banks_get",
+    "parameters": [
+     {
+      "name": "account_number",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "examples": [
+        "0000014579"
+       ],
+       "title": "Account Number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/phone/lookup": {
+   "get": {
+    "tags": [
+     "phone"
+    ],
+    "summary": "Detect network and format a Nigerian mobile number",
+    "operationId": "phone_lookup_v1_phone_lookup_get",
+    "parameters": [
+     {
+      "name": "number",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "examples": [
+        "08031234567"
+       ],
+       "title": "Number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/phone/prefixes": {
+   "get": {
+    "tags": [
+     "phone"
+    ],
+    "summary": "All mobile prefixes by network",
+    "operationId": "phone_prefixes_v1_phone_prefixes_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/states": {
+   "get": {
+    "tags": [
+     "locations"
+    ],
+    "summary": "All 36 states and the FCT",
+    "operationId": "states_v1_states_get",
+    "parameters": [
+     {
+      "name": "include_lgas",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Include Lgas"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/states/{state}": {
+   "get": {
+    "tags": [
+     "locations"
+    ],
+    "summary": "One state with its LGAs",
+    "operationId": "state_detail_v1_states__state__get",
+    "parameters": [
+     {
+      "name": "state",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "State"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/lgas/search": {
+   "get": {
+    "tags": [
+     "locations"
+    ],
+    "summary": "Search LGAs by name",
+    "operationId": "lga_search_v1_lgas_search_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 2,
+       "examples": [
+        "ikeja"
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/naira/words": {
+   "get": {
+    "tags": [
+     "money"
+    ],
+    "summary": "Convert a naira amount to words",
+    "operationId": "naira_words_v1_naira_words_get",
+    "parameters": [
+     {
+      "name": "amount",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "examples": [
+        "1250000.50"
+       ],
+       "title": "Amount"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}
